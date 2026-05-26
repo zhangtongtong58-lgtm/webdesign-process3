@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>openEuler 工作台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --o-brand-1:235,241,250;--o-brand-2:206,219,245;--o-brand-3:132,161,220;--o-brand-4:81,119,202;--o-brand-5:37,81,185;--o-brand-6:0,47,167;--o-brand-7:0,39,147;--o-brand-8:0,31,126;
+      --o-grey-1:255,255,255;--o-grey-2:243,243,245;--o-grey-3:237,237,240;--o-grey-4:232,232,235;--o-grey-5:222,222,227;--o-grey-6:210,210,217;--o-grey-7:186,186,191;--o-grey-8:149,149,156;--o-grey-9:111,111,117;--o-grey-10:85,85,92;--o-grey-11:61,61,66;--o-grey-12:37,37,41;--o-grey-13:21,21,23;--o-grey-14:0,0,0;
+      --o-green-1:232,255,238;--o-green-2:177,239,195;--o-green-3:128,224,158;--o-green-4:84,208,127;--o-green-5:45,193,101;--o-green-6:11,177,81;--o-green-7:7,152,72;--o-green-8:4,127,63;
+      --o-red-1:255,234,232;--o-red-2:250,185,182;--o-red-3:245,136,134;--o-red-4:240,87,90;--o-red-5:235,43,52;--o-red-6:230,0,18;--o-red-7:192,0,22;--o-red-8:153,0,23;
+      --o-orange-1:255,246,232;--o-orange-2:254,226,186;--o-orange-3:253,202,140;--o-orange-4:252,176,95;--o-orange-5:251,147,50;--o-orange-6:250,115,5;--o-orange-7:207,88,3;--o-orange-8:163,64,2;
+      --o-yellow-1:255,255,232;--o-yellow-2:253,251,185;--o-yellow-3:251,244,139;--o-yellow-4:249,233,94;--o-yellow-5:247,221,49;--o-yellow-6:245,205,5;--o-yellow-7:203,163,3;--o-yellow-8:161,124,2;
+      --o-blue-1:232,249,255;--o-blue-2:185,233,252;--o-blue-3:138,214,249;--o-blue-4:93,192,246;--o-blue-5:48,168,243;--o-blue-6:5,142,240;--o-blue-7:3,111,199;--o-blue-8:2,83,158;
+      --o-deepblue-1:232,240,255;--o-deepblue-2:194,213,254;--o-deepblue-3:157,184,253;--o-deepblue-4:120,153,252;--o-deepblue-5:83,119,251;--o-deepblue-6:46,83,250;--o-deepblue-7:29,55,207;--o-deepblue-8:15,32,163;
+      --o-purple-1:245,232,255;--o-purple-2:225,192,253;--o-purple-3:203,152,251;--o-purple-4:178,113,248;--o-purple-5:152,75,246;--o-purple-6:123,37,244;--o-purple-7:92,23,202;--o-purple-8:64,12,160;
+      --o-pink-1:255,232,253;--o-pink-2:246,188,243;--o-pink-3:238,146,235;--o-pink-4:229,107,229;--o-pink-5:216,71,221;--o-pink-6:199,37,212;--o-pink-7:163,23,178;--o-pink-8:127,13,144;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:HarmonyOS,'Inter',-apple-system,'PingFang SC','Microsoft YaHei',Arial,sans-serif; font-size:14px; line-height:22px; background:rgb(var(--o-grey-2)); color:rgba(var(--o-grey-14),0.85); }
+    ::-webkit-scrollbar { width:6px; height:6px; }
+    ::-webkit-scrollbar-thumb { background:rgba(var(--o-grey-14),0.15); border-radius:4px; }
+    ::-webkit-scrollbar-thumb:hover { background:rgba(var(--o-grey-14),0.25); }
+    ::-webkit-scrollbar-track { background:transparent; }
+    a { color:inherit; text-decoration:none; }
+    .link-blue { color:rgb(var(--o-brand-6)); text-decoration:underline; cursor:pointer; }
+    .link-blue:hover { color:rgb(var(--o-brand-4)); }
+    .card { background:rgb(var(--o-grey-1)); border:1px solid rgba(var(--o-grey-14),0.08); border-radius:4px; box-shadow:0 3px 8px rgba(var(--o-grey-14),0.06); transition:box-shadow 0.25s cubic-bezier(0.2,0,0,1); }
+    .card:hover { box-shadow:0 2px 24px rgba(var(--o-grey-14),0.12); }
+    .badge { display:inline-flex; align-items:center; gap:4px; padding:3px 8px; border-radius:4px; font-size:12px; font-weight:500; line-height:18px; white-space:nowrap; }
+    .badge-green { background:rgb(var(--o-green-1)); color:rgb(var(--o-green-6)); }
+    .badge-red { background:rgb(var(--o-red-1)); color:rgb(var(--o-red-6)); }
+    .badge-blue { background:rgb(var(--o-brand-1)); color:rgb(var(--o-brand-6)); }
+    .badge-yellow { background:rgb(var(--o-orange-1)); color:rgb(var(--o-orange-6)); }
+    .badge-purple { background:rgb(var(--o-purple-1)); color:rgb(var(--o-purple-6)); }
+    .badge-gray { background:rgb(var(--o-grey-2)); color:rgba(var(--o-grey-14),0.6); }
+    .badge-gold { background:rgb(var(--o-yellow-1)); color:rgb(var(--o-yellow-6)); border:1px solid rgb(var(--o-yellow-6)); }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .spinner { display:inline-block; width:12px; height:12px; border:2px solid rgb(var(--o-brand-2)); border-top-color:rgb(var(--o-brand-6)); border-radius:50%; animation:spin 0.8s linear infinite; }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:5px 16px; border-radius:16px; font-size:14px; line-height:22px; font-weight:400; cursor:pointer; border:none; transition:all 0.12s cubic-bezier(0.2,0,0,1); min-width:80px; justify-content:center; }
+    .btn-primary { background:rgb(var(--o-brand-6)); color:#FFF; }
+    .btn-primary:hover { background:rgb(var(--o-brand-5)); }
+    .btn-primary:active { background:rgb(var(--o-brand-7)); }
+    .btn-outline { background:transparent; color:rgb(var(--o-brand-6)); border:1px solid rgb(var(--o-brand-6)); }
+    .btn-outline:hover { background:rgb(var(--o-brand-1)); }
+    .btn-outline:active { background:rgb(var(--o-brand-2)); }
+    .btn-ghost { background:transparent; color:rgba(var(--o-grey-14),0.6); border:1px solid transparent; }
+    .btn-ghost:hover { background:rgb(var(--o-grey-2)); color:rgba(var(--o-grey-14),0.85); }
+    .btn-sm { padding:3px 16px; font-size:14px; line-height:22px; border-radius:100px; height:28px; min-width:unset; }
+    .btn-xs { padding:2px 8px; font-size:12px; line-height:20px; border-radius:4px; height:24px; min-width:unset; }
+    .filter-select { border:1px solid rgba(var(--o-grey-14),0.25); border-radius:4px; padding:4px 10px; font-size:13px; line-height:22px; color:rgba(var(--o-grey-14),0.85); background:rgb(var(--o-grey-1)); cursor:pointer; outline:none; height:30px; transition:border-color 0.15s; }
+    .filter-select:focus { border-color:rgb(var(--o-brand-6)); }
+    .filter-select:hover { border-color:rgba(var(--o-grey-14),0.35); }
+    .exec-select { border:1px solid rgba(var(--o-grey-14),0.25); border-radius:4px; padding:3px 6px; font-size:12px; line-height:18px; cursor:pointer; outline:none; }
+    .exec-select.opt-Pass { color:rgb(var(--o-green-6)); background:rgb(var(--o-green-1)); }
+    .exec-select.opt-Fail { color:rgb(var(--o-red-6)); background:rgb(var(--o-red-1)); }
+    .exec-select.opt-Block { color:rgb(var(--o-orange-6)); background:rgb(var(--o-orange-1)); }
+    table.data-table { width:100%; border-collapse:collapse; font-size:12px; line-height:18px; }
+    table.data-table thead { background:rgb(var(--o-grey-2)); position:sticky; top:0; z-index:2; }
+    table.data-table th { padding:8px 10px; text-align:left; font-weight:600; color:rgba(var(--o-grey-14),0.8); border-bottom:1px solid rgba(var(--o-grey-14),0.08); white-space:nowrap; font-size:11px; line-height:16px; letter-spacing:0.02em; }
+    table.data-table td { padding:6px 10px; border-bottom:1px solid rgba(var(--o-grey-14),0.06); color:rgba(var(--o-grey-14),0.65); vertical-align:middle; }
+    table.data-table tbody tr:hover { background:rgb(var(--o-grey-2)); }
+    .step-card { background:rgb(var(--o-grey-1)); border:1px solid rgba(var(--o-grey-14),0.08); border-radius:4px; padding:14px; text-align:center; flex:1; }
+    .step-card .step-num { width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; margin:0 auto 6px; }
+    .step-card.done .step-num { background:rgb(var(--o-green-1)); color:rgb(var(--o-green-6)); }
+    .step-card.active .step-num { background:rgb(var(--o-brand-1)); color:rgb(var(--o-brand-6)); box-shadow:0 0 0 3px rgba(var(--o-brand-6),0.12); }
+    .step-card.pending .step-num { background:rgb(var(--o-grey-2)); color:rgba(var(--o-grey-14),0.4); }
+    .step-arrow { display:flex; align-items:center; color:rgba(var(--o-grey-14),0.25); font-size:18px; padding:0 4px; }
+    .dropzone { border:2px dashed rgba(var(--o-grey-14),0.25); border-radius:4px; padding:24px; text-align:center; cursor:pointer; transition:border-color 0.2s,background 0.2s; }
+    .dropzone:hover { border-color:rgb(var(--o-brand-6)); background:rgb(var(--o-brand-1)); }
+    .modal-mask { background:rgba(var(--o-grey-14),0.4); }
+    .modal-card { border-radius:4px; box-shadow:0 8px 40px rgba(var(--o-grey-14),0.1); }
+    .timeline { position:relative; padding-left:22px; }
+    .timeline::before { content:''; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:rgba(var(--o-grey-14),0.1); }
+    .tl-item { position:relative; padding-bottom:20px; }
+    .tl-item:last-child { padding-bottom:0; }
+    .tl-item .dot { position:absolute; left:-22px; top:4px; width:14px; height:14px; border-radius:50%; border:2px solid rgba(var(--o-grey-14),0.1); background:rgb(var(--o-grey-1)); z-index:1; }
+    .tl-item.done .dot { background:rgb(var(--o-green-6)); border-color:rgb(var(--o-green-6)); }
+    .tl-item.active .dot { background:rgb(var(--o-brand-6)); border-color:rgb(var(--o-brand-6)); box-shadow:0 0 0 4px rgba(var(--o-brand-6),0.12); }
+    .tl-item.pending .dot { background:rgb(var(--o-grey-1)); border-color:rgba(var(--o-grey-14),0.25); }
+    .tl-item .tl-label { font-size:12px; line-height:18px; color:rgba(var(--o-grey-14),0.55); }
+    .tl-item .tl-title { font-weight:600; font-size:13px; }
+    .tl-item.active .tl-title { color:rgb(var(--o-brand-6)); }
+  </style>
+</head>
+<body>
+
+<!-- ================================================================ -->
+<!--  主系统 #main-system (直接显示, 无登录拦截)                       -->
+<!-- ================================================================ -->
+<div id="main-system" style="min-height:100vh;">
+<div class="app-layout" style="display:flex; min-height:100vh;">
+
+  <!-- ================================================================ -->
+  <!--  全局一级左侧导航栏 (240px, 仅3项)                                -->
+  <!-- ================================================================ -->
+  <aside class="bg-white border-r border-[rgba(var(--o-grey-14),0.1)] flex flex-col" style="width:240px;min-width:240px;min-height:100vh;">
+    <div class="h-16 flex items-center gap-2 px-5 border-b border-[rgba(var(--o-grey-14),0.1)]">
+      <div class="w-8 h-8 rounded bg-[rgb(var(--o-brand-6))] flex items-center justify-center text-white font-bold text-sm">OE</div>
+      <span class="font-bold text-[rgba(var(--o-grey-14),0.85)] text-base">openEuler</span>
+    </div>
+    <nav class="flex-1 px-3 py-4 space-y-1">
+      <!-- 1. 项目管理 -->
+      <button class="nav-l1 flex items-center gap-3 px-3 py-2.5 rounded text-sm font-medium w-full text-left bg-[rgb(var(--o-brand-1))] text-[rgb(var(--o-brand-6))] border-l-2 border-[rgb(var(--o-brand-6))]"
+              data-target="page-project" onclick="switchLevel1('page-project',this)">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>项目管理</button>
+      <!-- 2. 补丁看板 -->
+      <button class="nav-l1 flex items-center gap-3 px-3 py-2.5 rounded text-sm font-medium w-full text-left text-[rgba(var(--o-grey-14),0.55)] hover:bg-[rgb(var(--o-grey-2))] hover:text-[rgba(var(--o-grey-14),0.85)]"
+              data-target="page-patchpad" onclick="switchLevel1('page-patchpad',this)">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>全量补丁看板</button>
+      <!-- 3. 用例看板 -->
+      <button class="nav-l1 flex items-center gap-3 px-3 py-2.5 rounded text-sm font-medium w-full text-left text-[rgba(var(--o-grey-14),0.55)] hover:bg-[rgb(var(--o-grey-2))] hover:text-[rgba(var(--o-grey-14),0.85)]"
+              data-target="page-casepad" onclick="switchLevel1('page-casepad',this)">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>全量用例看板</button>
+    </nav>
+    <div class="px-4 py-4 border-t border-[rgba(var(--o-grey-14),0.1)] cursor-pointer" onclick="switchLevel1('page-profile', document.querySelector('[data-target=page-profile]'))">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-[rgb(var(--o-brand-6))] flex items-center justify-center text-white text-xs font-semibold">AD</div>
+        <div class="flex-1"><div class="text-sm font-medium text-[rgba(var(--o-grey-14),0.85)]">Admin_Manager</div><div class="text-xs text-[rgba(var(--o-grey-14),0.55)]">admin@openeuler.org</div></div>
+        <span class="badge badge-gold text-xs">管理者</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================================================================ -->
+  <!--  主内容区                                                          -->
+  <!-- ================================================================ -->
+  <main class="flex-1 flex flex-col" style="min-height:100vh;">
+    <header class="h-14 bg-white border-b border-[rgba(var(--o-grey-14),0.1)] flex items-center justify-end px-6 shrink-0">
+      <div class="flex items-center gap-3">
+        <div class="relative"><input class="w-56 border border-[rgba(var(--o-grey-14),0.1)] rounded pl-8 pr-3 py-1.5 text-xs outline-none focus:border-[rgb(var(--o-brand-6))]" placeholder="搜索项目、补丁、用例..."><svg class="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[rgba(var(--o-grey-14),0.35)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg></div>
+        <div class="flex items-center gap-2 cursor-pointer" onclick="switchLevel1('page-profile', document.querySelector('[data-target=page-profile]'))">
+          <div class="w-8 h-8 rounded-full bg-[rgb(var(--o-brand-6))] flex items-center justify-center text-white text-sm font-medium">AD</div>
+          <span class="text-xs text-[rgba(var(--o-grey-14),0.55)] hidden sm:inline">Admin_Manager</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="flex-1 p-6 overflow-y-auto">
+
+      <!-- ================================================================ -->
+      <!--  一级面板 A: 项目管理                                              -->
+      <!-- ================================================================ -->
+      <section id="page-project" class="level1-page">
+        <!-- 项目切换区 -->
+        <div class="card p-4 mb-5">
+          <div class="flex items-center justify-between flex-wrap gap-3">
+            <div class="flex items-center gap-4">
+              <div>
+                <label class="text-xs text-[rgba(var(--o-grey-14),0.55)] block mb-1">项目管理器</label>
+                <select class="border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm w-72 outline-none focus:border-[rgb(var(--o-brand-6))]" onchange="alert('已切换至: '+this.options[this.selectedIndex].text)">
+                  <option>openEuler-24.03-LTS 使能项目</option>
+                  <option>openEuler-22.03-LTS 使能项目</option>
+                </select>
+              </div>
+              <span class="badge badge-blue status-badge self-center" data-status="dev" onclick="selectStatus(this)">开发中</span>
+              <span class="badge badge-gray status-badge hidden self-center" data-status="test" onclick="selectStatus(this)">测试中</span>
+              <span class="badge badge-gray status-badge hidden self-center" data-status="done" onclick="selectStatus(this)">已完成</span>
+              <span class="text-xs text-[rgba(var(--o-grey-14),0.55)] self-center mb-0">关联公司：华为</span>
+            </div>
+            <div class="flex items-center gap-5">
+              <div class="text-center"><div class="text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">补丁合入</div><div class="flex items-center gap-2"><span class="text-sm font-semibold">12/18</span><div class="w-16 h-1.5 bg-[rgba(var(--o-grey-14),0.1)] rounded-full overflow-hidden"><div class="h-full bg-[rgb(var(--o-green-6))] rounded-full" style="width:67%"></div></div><span class="text-xs text-[rgb(var(--o-green-6))] font-medium">67%</span></div></div>
+              <div class="text-center"><div class="text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">用例通过率</div><div class="flex items-center gap-2"><span class="text-sm font-semibold">Pass 28/33</span><div class="w-16 h-1.5 bg-[rgba(var(--o-grey-14),0.1)] rounded-full overflow-hidden"><div class="h-full bg-[rgb(var(--o-green-6))] rounded-full" style="width:85%"></div></div><span class="text-xs text-[rgb(var(--o-green-6))] font-medium">85%</span></div></div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button class="btn btn-outline btn-sm">生成出口评审报告</button>
+              <button class="btn btn-primary btn-sm" onclick="openNewProjectModal()">+ 新建项目</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <!-- 水平二级 Tab 导航 -->
+          <div class="flex border-b border-[rgba(var(--o-grey-14),0.1)] mb-4 bg-white rounded-t">
+            <button class="sub-tab-horiz px-5 py-3 text-sm font-medium border-b-2 border-[rgb(var(--o-brand-6))] text-[rgb(var(--o-brand-6))] bg-white" data-sub="subtab1" onclick="switchLevel2('subtab1',this)">项目概览</button>
+            <button class="sub-tab-horiz px-5 py-3 text-sm font-medium border-b-2 border-transparent text-[rgba(var(--o-grey-14),0.55)] hover:text-[rgba(var(--o-grey-14),0.85)]" data-sub="subtab2" onclick="switchLevel2('subtab2',this)">补丁看板</button>
+            <button class="sub-tab-horiz px-5 py-3 text-sm font-medium border-b-2 border-transparent text-[rgba(var(--o-grey-14),0.55)] hover:text-[rgba(var(--o-grey-14),0.85)]" data-sub="subtab3" onclick="switchLevel2('subtab3',this)">用例看板</button>
+            <button class="sub-tab-horiz px-5 py-3 text-sm font-medium border-b-2 border-transparent text-[rgba(var(--o-grey-14),0.55)] hover:text-[rgba(var(--o-grey-14),0.85)]" data-sub="subtab4" onclick="switchLevel2('subtab4',this)">流水线控制台</button>
+          </div>
+          <div>
+
+            <!-- SubTab1: 项目概览 -->
+            <div id="subtab1" class="sub-pane">
+              <!-- 基本信息 + 硬件规格 — 2列 -->
+              <div class="grid grid-cols-2 gap-4 mb-4">
+                <div class="card p-4"><h3 class="text-sm font-semibold mb-3">基本信息</h3><div class="space-y-3 text-sm"><div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">项目名称</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" value="openEuler-24.03-LTS 使能项目"></div><div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">项目 ID (主键)</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm bg-[rgb(var(--o-grey-2))] text-[rgba(var(--o-grey-14),0.55)]" value="OE-2025-001" readonly></div><div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">项目描述</label><textarea class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" rows="2">openEuler 24.03 LTS 版本使能项目</textarea></div><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">内核版本</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" value="6.6.0"></div><div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">OS 版本</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" value="openEuler-24.03-LTS"></div></div></div></div>
+                <div class="card p-4"><h3 class="text-sm font-semibold mb-3">硬件规格</h3><div class="space-y-3 text-sm"><div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">产品版本</label><select class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm"><option>950</option><option>950Pro</option></select></div><div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">CPU 架构</label><select class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm"><option>aarch64</option><option>x86_64</option></select></div></div></div>
+              </div>
+              <!-- 横向时间轴 — 4阶段：启动/开发/测试/交付 -->
+              <div class="card p-4">
+                <h3 class="text-sm font-semibold mb-4">时间计划</h3>
+                <div class="flex items-center justify-between">
+                  <div class="flex-1 text-center"><div class="w-10 h-10 rounded-full bg-[rgb(var(--o-green-1))] text-[rgb(var(--o-green-6))] flex items-center justify-center font-bold text-sm mx-auto mb-2">✓</div><div class="text-xs font-medium">启动</div><div class="text-xs text-[rgba(var(--o-grey-14),0.55)] mt-1">2025-01-01</div></div>
+                  <div class="flex-1 h-px bg-[rgb(var(--o-green-6))] relative"><div class="absolute right-0 top-0 w-3 h-3 rounded-full bg-[rgb(var(--o-green-6))] -translate-y-1/3"></div></div>
+                  <div class="flex-1 text-center"><div class="w-10 h-10 rounded-full bg-[rgb(var(--o-brand-1))] text-[rgb(var(--o-brand-6))] flex items-center justify-center font-bold text-sm mx-auto mb-2 shadow-[0_0_0_4px_rgba(0,47,167,0.15)]">2</div><div class="text-xs font-medium text-[rgb(var(--o-brand-6))]">开发</div><div id="devDateList"><div class="text-xs text-[rgba(var(--o-grey-14),0.55)] mt-1">2025-02-01 ~ 2025-03-10</div></div></div>
+                  <div class="flex-1 h-px bg-[rgba(var(--o-grey-14),0.1)] relative"><div class="absolute right-0 top-0 w-3 h-3 rounded-full bg-[rgb(var(--o-grey-5))] -translate-y-1/3"></div></div>
+                  <div class="flex-1 text-center"><div class="w-10 h-10 rounded-full bg-[rgb(var(--o-grey-2))] text-[rgba(0,0,0,0.4)] flex items-center justify-center font-bold text-sm mx-auto mb-2">3</div><div class="text-xs font-medium">测试</div><div class="text-xs text-[rgba(var(--o-grey-14),0.55)] mt-1">2025-03-15 至今</div></div>
+                  <div class="flex-1 h-px bg-[rgba(var(--o-grey-14),0.1)] relative"><div class="absolute right-0 top-0 w-3 h-3 rounded-full bg-[rgb(var(--o-grey-5))] -translate-y-1/3"></div></div>
+                  <div class="flex-1 text-center"><div class="w-10 h-10 rounded-full bg-[rgb(var(--o-grey-2))] text-[rgba(0,0,0,0.4)] flex items-center justify-center font-bold text-sm mx-auto mb-2">4</div><div class="text-xs font-medium">交付</div><div class="text-xs text-[rgba(var(--o-grey-14),0.55)] mt-1">2025-06-30</div></div>
+                </div>
+                <button class="btn btn-ghost btn-xs mt-3" onclick="addTimelineDevDate()">+ 增加开发日期</button>
+              </div>
+            </div>
+
+            <!-- SubTab2: 补丁看板 -->
+            <div id="subtab2" class="sub-pane hidden">
+              <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <select class="filter-select"><option>全部补丁模块</option><option>ACC</option><option>PCIE</option><option>内存</option></select>
+                  <select class="filter-select"><option>全部主键</option><option>321138</option><option>321139</option><option>324123</option></select>
+                  <select class="filter-select"><option>全部补丁类型</option><option>Bug_4</option><option>Bug_5</option><option>Bug_7</option></select>
+                  <select class="filter-select"><option>全部产品版本</option><option>950</option><option>950Pro</option></select>
+                  <select class="filter-select"><option>全部合入状态</option><option>已合入</option><option>未合入</option></select>
+                  <select class="filter-select"><option>全部华为仓库状态</option><option>全合入</option><option>部分合入</option><option>未合入</option></select>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button class="btn btn-outline btn-xs" onclick="openExcelImportModal()">Excel 批量导入</button>
+                  <button class="btn btn-outline btn-xs" onclick="openExportPatchModal()">导出补丁</button>
+                  <button class="btn btn-primary btn-sm" onclick="openNewPatchModal()">+ 新增补丁</button>
+                </div>
+              </div>
+              <div class="overflow-x-auto border border-[rgba(var(--o-grey-14),0.1)] rounded">
+                <table class="data-table text-xs" style="min-width:3000px;">
+                  <thead>
+                    <tr>
+                      <th class="w-8"><input type="checkbox" onchange="document.querySelectorAll('#subtab2 .row-cb').forEach(c=>c.checked=this.checked)"></th>
+                      <th>概述(SR粒度)</th><th>功能介绍(AR粒度)</th><th>主键</th><th>补丁类型</th><th>产品版本</th><th>用户态or内核态</th><th>补丁模块</th><th>关联社区issue</th><th style="min-width:140px;">Commit OE</th><th style="min-width:120px;">PR的前、后置补丁</th><th style="min-width:140px;">OE PR</th><th>OE Merge tag</th><th style="min-width:140px;">Commit upstream</th><th>upstream Merge tag</th><th>是否合入</th><th>客户影响</th><th>华为仓库合入状态</th><th>客户侧合入状态</th><th>合入版本</th><th>OS发布版本</th><th>操作</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><input type="checkbox" class="row-cb"></td><td class="font-medium text-[rgba(var(--o-grey-14),0.85)]">DAA算子内核态驱动支持</td><td>内核态ZIP驱动支持hash-agg算法类型对UACCE呈现</td><td><a class="link-blue" href="#" onclick="filterByPatchKey(this)">321138</a></td><td><span class="badge badge-red">Bug_4</span></td><td>950</td><td><span class="badge badge-blue">内核态</span></td><td>ACC</td><td><a class="link-blue" href="#">#issue-13916</a></td><td><a class="link-blue" href="#">crypto: hisilicon - enable error reporting again</a></td><td>6.6.0-94.0.0</td><td><a class="link-blue" href="#">https://gitcode.com/openeuler/kernel/pull/16483</a></td><td>v6.18-rc1</td><td><a class="link-blue" href="#">80736a97cf94eeb02da6de6cfbc5a74514c85a16</a></td><td>v6.18-rc1</td><td><span class="badge badge-green">已合入</span></td><td>—</td><td><span class="badge badge-green">全合入</span></td><td><span class="badge badge-green">已合入</span></td><td>6.6.0-94</td><td>openEuler-24.03-LTS</td><td><button class="btn btn-ghost btn-xs" onclick="openEditPatchModal(this)">编辑</button><button class="btn btn-ghost btn-xs text-[rgb(var(--o-red-6))]">删除</button></td></tr>
+                    <tr><td><input type="checkbox" class="row-cb"></td><td class="font-medium text-[rgba(var(--o-grey-14),0.85)]">DAA算子内核态驱动支持</td><td>内核态ZIP驱动支持hash-agg算法类型对UACCE呈现</td><td><a class="link-blue" href="#" onclick="filterByPatchKey(this)">321139</a></td><td><span class="badge badge-red">Bug_5</span></td><td>950</td><td><span class="badge badge-blue">内核态</span></td><td>ACC</td><td><a class="link-blue" href="#">#issue-14005</a></td><td><a class="link-blue" href="#">crypto: hisilicon/zip - do not expose hashagg...</a></td><td>—</td><td><a class="link-blue" href="#">https://gitcode.com/openeuler/kernel/pull/16483</a></td><td>—</td><td>—</td><td>—</td><td><span class="badge badge-gray">未合入</span></td><td>—</td><td><span class="badge badge-yellow">部分合入</span></td><td><span class="badge badge-gray">待录入</span></td><td>—</td><td>openEuler-24.03-LTS</td><td><button class="btn btn-ghost btn-xs" onclick="openEditPatchModal(this)">编辑</button><button class="btn btn-ghost btn-xs text-[rgb(var(--o-red-6))]">删除</button></td></tr>
+                    <tr><td><input type="checkbox" class="row-cb"></td><td class="font-medium text-[rgba(var(--o-grey-14),0.85)]">DAA算子内核态驱动支持</td><td>内核态ZIP驱动支持hash-agg算法类型对UACCE呈现</td><td><a class="link-blue" href="#" onclick="filterByPatchKey(this)">324123</a></td><td><span class="badge badge-red">Bug_7</span></td><td>950</td><td><span class="badge badge-blue">内核态</span></td><td>ACC</td><td><a class="link-blue" href="#">#issue-14218</a></td><td><a class="link-blue" href="#">misc: uacce - fix a null pointer access issue...</a></td><td>—</td><td><a class="link-blue" href="#">https://gitcode.com/openeuler/kernel/pull/18980</a></td><td>—</td><td>—</td><td>—</td><td><span class="badge badge-green">已合入</span></td><td>—</td><td><span class="badge badge-red">未合入</span></td><td><span class="badge badge-yellow">冲突</span></td><td>—</td><td>openEuler-24.03-LTS</td><td><button class="btn btn-ghost btn-xs" onclick="openEditPatchModal(this)">编辑</button><button class="btn btn-ghost btn-xs text-[rgb(var(--o-red-6))]">删除</button></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="flex items-center gap-3 mt-3 text-xs text-[rgba(var(--o-grey-14),0.55)]">
+                <span>共 3 条补丁</span>
+              </div>
+              <div class="mt-3 flex items-center gap-2">
+                <button class="btn btn-primary btn-sm" onclick="batchMerge()">补丁合入</button>
+                <button class="btn btn-outline btn-sm" onclick="viewLinkedCases()">查看对应用例</button>
+                <button class="btn btn-ghost btn-xs text-[rgb(var(--o-red-6))]" onclick="batchDeletePatch()">批量删除</button>
+              </div>
+              <div class="mt-2">
+                <textarea id="batchMergeLog" class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded p-3 text-xs font-mono" rows="5" readonly placeholder="补丁合入日志将显示在此处..."></textarea>
+              </div>
+            </div>
+
+            <!-- SubTab3: 用例看板 (15列, 5个筛选器) -->
+            <div id="subtab3" class="sub-pane hidden">
+              <div class="flex items-center gap-2 mb-3 flex-wrap">
+                <select class="filter-select"><option>全部用例模块</option><option>PCIE</option><option>ACC</option><option>内存</option></select>
+                <select class="filter-select"><option>全部用例级别</option><option>Level 0</option><option>Level 1</option><option>Level 2</option><option>Level 3</option></select>
+                <select class="filter-select"><option>全部测试类型</option><option>功能</option><option>性能</option><option>可靠性</option></select>
+                <select class="filter-select"><option>全部自动化状态</option><option>自动</option><option>手动</option></select>
+                <select class="filter-select"><option>全部用例执行结果</option><option>Pass</option><option>Fail</option><option>Block</option></select>
+              </div>
+              <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2 shrink-0">
+                  <button class="btn btn-outline btn-xs" onclick="openExcelImportModal()">Excel 批量导入</button>
+                  <button class="btn btn-outline btn-xs" onclick="openExportCaseModal()">导出用例</button>
+                </div>
+              </div>
+              <div class="overflow-x-auto border border-[rgba(var(--o-grey-14),0.1)] rounded">
+                <table class="data-table text-xs" style="min-width:2200px;">
+                  <thead>
+                    <tr>
+                      <th class="w-8"><input type="checkbox" onchange="document.querySelectorAll('#subtab3 .case-cb').forEach(c=>c.checked=this.checked);updateCaseCount()"></th>
+                      <th>用例名称</th><th>用例编号</th><th>用例模块</th><th>用例级别</th><th>测试类型</th><th style="min-width:130px;">预置条件</th><th style="min-width:130px;">测试步骤</th><th style="min-width:130px;">预期结果</th><th style="min-width:200px;">自动化脚本路径</th><th>执行人</th><th>自动化状态</th><th style="min-width:120px;">用例执行结果</th><th style="min-width:120px;">最后执行时间</th><th>操作</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><input type="checkbox" class="case-cb" onchange="updateCaseCount()"></td><td class="font-medium text-[rgba(var(--o-grey-14),0.85)]">DPC中断</td><td>PCIE_DPC_FUNC_003</td><td>PCIE</td><td><span class="badge badge-yellow">Level 2</span></td><td>功能</td><td class="text-[rgba(var(--o-grey-14),0.55)]">单板正常启动</td><td class="text-[rgba(var(--o-grey-14),0.55)]">lspci 查询RP DPC cap</td><td class="text-[rgba(var(--o-grey-14),0.55)]">中断注册成功</td><td class="text-[rgba(var(--o-grey-14),0.55)]">D06:./test_cases/pcie/DPC/test_function_dpc.py</td><td>wWX1116002</td><td><span class="badge badge-green">自动</span></td><td><select class="exec-select opt-Pass" onchange="this.className='exec-select opt-'+this.value;this.closest('tr').querySelectorAll('td')[13].textContent=new Date().toLocaleString('zh-CN',{hour12:false}).replace(/\//g,'-')"><option value="Pass" class="opt-Pass">✓ Pass</option><option value="Fail" class="opt-Fail">✕ Fail</option><option value="Block" class="opt-Block">⏸ Block</option></select></td><td class="text-[rgba(var(--o-grey-14),0.55)]">2025-06-15 14:30</td><td><button class="btn btn-ghost btn-xs">编辑</button><button class="btn btn-ghost btn-xs text-[rgb(var(--o-red-6))]">删除</button></td></tr>
+                    <tr><td><input type="checkbox" class="case-cb" onchange="updateCaseCount()"></td><td class="font-medium text-[rgba(var(--o-grey-14),0.85)]">PCIe链路训练</td><td>PCIE_LTSSM_FUNC_007</td><td>PCIE</td><td><span class="badge badge-purple">Level 1</span></td><td>性能</td><td class="text-[rgba(var(--o-grey-14),0.55)]">链路建立</td><td class="text-[rgba(var(--o-grey-14),0.55)]">检查LTSSM状态机</td><td class="text-[rgba(var(--o-grey-14),0.55)]">状态机流转正常</td><td class="text-[rgba(var(--o-grey-14),0.55)]">D06:./test_cases/pcie/LTSSM/test_ltssm.py</td><td>wWX1116003</td><td><span class="badge badge-green">自动</span></td><td><select class="exec-select opt-Fail" onchange="this.className='exec-select opt-'+this.value;this.closest('tr').querySelectorAll('td')[13].textContent=new Date().toLocaleString('zh-CN',{hour12:false}).replace(/\//g,'-')"><option value="Pass" class="opt-Pass">✓ Pass</option><option value="Fail" class="opt-Fail" selected>✕ Fail</option><option value="Block" class="opt-Block">⏸ Block</option></select></td><td class="text-[rgba(var(--o-grey-14),0.55)]">2025-06-14 09:12</td><td><button class="btn btn-ghost btn-xs">编辑</button><button class="btn btn-ghost btn-xs text-[rgb(var(--o-red-6))]">删除</button></td></tr>
+                    <tr><td><input type="checkbox" class="case-cb" onchange="updateCaseCount()"></td><td class="font-medium text-[rgba(var(--o-grey-14),0.85)]">内存热插拔</td><td>MEM_HOTPLUG_FUNC_001</td><td>内存</td><td><span class="badge badge-blue">Level 0</span></td><td>可靠性</td><td class="text-[rgba(var(--o-grey-14),0.55)]">系统运行中</td><td class="text-[rgba(var(--o-grey-14),0.55)]">触发内存热插拔事件</td><td class="text-[rgba(var(--o-grey-14),0.55)]">内存识别正常</td><td class="text-[rgba(var(--o-grey-14),0.55)]">D06:./test_cases/memory/hotplug/test_hotplug.py</td><td>wWX1116002</td><td><span class="badge badge-gray">手动</span></td><td><select class="exec-select opt-Block" onchange="this.className='exec-select opt-'+this.value;this.closest('tr').querySelectorAll('td')[13].textContent=new Date().toLocaleString('zh-CN',{hour12:false}).replace(/\//g,'-')"><option value="Pass" class="opt-Pass">✓ Pass</option><option value="Fail" class="opt-Fail">✕ Fail</option><option value="Block" class="opt-Block" selected>⏸ Block</option></select></td><td class="text-[rgba(var(--o-grey-14),0.55)]">2025-06-13 16:45</td><td><button class="btn btn-ghost btn-xs">编辑</button><button class="btn btn-ghost btn-xs text-[rgb(var(--o-red-6))]">删除</button></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="flex items-center gap-3 mt-3 text-xs text-[rgba(var(--o-grey-14),0.55)]">
+                <span>共 3 条用例</span>
+                <span id="caseSelectedCount" class="text-xs text-[rgba(var(--o-grey-14),0.55)]">已选 0 条</span>
+              </div>
+              <div class="mt-3 flex items-center gap-2">
+                <button class="btn btn-primary btn-sm" onclick="executeSelectedCases()">执行测试</button>
+                <button class="btn btn-outline btn-sm" onclick="jumpToPipeline()">跳转至流水线</button>
+                <button class="btn btn-ghost btn-xs text-[rgb(var(--o-red-6))]" onclick="batchDeleteCase()">批量删除</button>
+              </div>
+              <div class="mt-2">
+                <textarea id="caseExecLog" class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded p-3 text-xs font-mono" rows="4" readonly placeholder="执行日志将显示在此处..."></textarea>
+              </div>
+            </div>
+
+            <!-- SubTab4: 流水线控制台 (上下双步骤 + 一键执行) -->
+            <div id="subtab4" class="sub-pane hidden">
+              <!-- 上部: 构建区 -->
+              <div class="card p-4 mb-4">
+                <h3 class="text-sm font-semibold mb-4">构建区</h3>
+                <div class="flex items-center gap-2 mb-4">
+                  <div class="step-card done flex-1"><div class="step-num">1</div><div class="text-xs font-medium">包构建</div><div class="badge badge-green mt-1">准备就绪</div></div>
+                  <div class="step-arrow">&rarr;</div>
+                  <div class="step-card pending flex-1"><div class="step-num">2</div><div class="text-xs font-medium">ISO 构建</div><div class="badge badge-gray mt-1">待开始</div></div>
+                </div>
+                <!-- ISO 构建上传框 -->
+                <div class="border-2 border-dashed border-[rgba(var(--o-grey-14),0.1)] rounded p-6 text-center hover:border-[rgb(var(--o-brand-6))] hover:bg-[rgb(var(--o-brand-1))] cursor-pointer transition-colors" onclick="document.getElementById('isoUpload').click()">
+                  <svg class="w-8 h-8 text-[rgba(var(--o-grey-14),0.35)] mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                  <div class="text-sm text-[rgba(var(--o-grey-14),0.55)]">拖拽 ISO 文件到此处，或<span class="text-[rgb(var(--o-brand-6))] underline ml-1">点击上传</span></div>
+                  <div class="text-xs text-[rgba(var(--o-grey-14),0.35)] mt-1">支持 .iso 格式，最大 4GB</div>
+                  <input id="isoUpload" type="file" accept=".iso" class="hidden" onchange="document.querySelector('#subtab4 .dropzone-label').textContent=this.files[0]?this.files[0].name:'拖拽 ISO 文件到此处，或点击上传'">
+                </div>
+                <div id="pkgResult" class="hidden mt-3"></div>
+              </div>
+
+              <!-- 下部: 用例选择区 -->
+              <div class="card p-4 mb-4">
+                <h3 class="text-sm font-semibold mb-4">用例选择区</h3>
+                <div class="flex items-center gap-2 mb-3 flex-wrap">
+                  <select class="filter-select"><option>全部用例模块</option><option>PCIE</option><option>ACC</option><option>内存</option></select>
+                  <select class="filter-select"><option>全部用例级别</option><option>Level 0</option><option>Level 1</option><option>Level 2</option><option>Level 3</option></select>
+                  <select class="filter-select"><option>全部测试类型</option><option>功能</option><option>性能</option><option>可靠性</option></select>
+                  <select class="filter-select"><option>全部自动化状态</option><option>自动</option><option>手动</option></select>
+                  <select class="filter-select"><option>全部用例执行结果</option><option>Pass</option><option>Fail</option><option>Block</option></select>
+                </div>
+                <div class="overflow-x-auto border border-[rgba(var(--o-grey-14),0.1)] rounded" style="max-height:320px;overflow-y:auto;">
+                  <table class="data-table text-xs" style="min-width:2200px;" id="pipelineCaseTable">
+                    <thead>
+                      <tr>
+                        <th class="w-8"><input type="checkbox" onchange="document.querySelectorAll('#pipelineCaseTable .pl-cb').forEach(c=>c.checked=this.checked)"></th>
+                        <th>用例名称</th><th>用例编号</th><th>用例模块</th><th>用例级别</th><th>测试类型</th><th style="min-width:130px;">预置条件</th><th style="min-width:130px;">测试步骤</th><th style="min-width:130px;">预期结果</th><th style="min-width:200px;">自动化脚本路径</th><th>执行人</th><th>自动化状态</th><th style="min-width:120px;">用例执行结果</th><th style="min-width:120px;">最后执行时间</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><input type="checkbox" class="pl-cb" checked></td><td class="font-medium text-[rgba(var(--o-grey-14),0.85)]">DPC中断</td><td>PCIE_DPC_FUNC_003</td><td>PCIE</td><td><span class="badge badge-yellow">Level 2</span></td><td>功能</td><td>单板正常启动</td><td>lspci 查询RP DPC cap</td><td>中断注册成功</td><td>D06:./test_cases/pcie/DPC/test_function_dpc.py</td><td>wWX1116002</td><td><span class="badge badge-green">自动</span></td><td><select class="exec-select opt-Pass"><option value="Pass" class="opt-Pass">✓ Pass</option><option value="Fail" class="opt-Fail">✕ Fail</option><option value="Block" class="opt-Block">⏸ Block</option></select></td><td>2025-06-15 14:30</td></tr>
+                      <tr><td><input type="checkbox" class="pl-cb" checked></td><td class="font-medium text-[rgba(var(--o-grey-14),0.85)]">PCIe链路训练</td><td>PCIE_LTSSM_FUNC_007</td><td>PCIE</td><td><span class="badge badge-purple">Level 1</span></td><td>性能</td><td>链路建立</td><td>检查LTSSM状态机</td><td>状态机流转正常</td><td>D06:./test_cases/pcie/LTSSM/test_ltssm.py</td><td>wWX1116003</td><td><span class="badge badge-green">自动</span></td><td><select class="exec-select opt-Fail"><option value="Pass" class="opt-Pass">✓ Pass</option><option value="Fail" class="opt-Fail" selected>✕ Fail</option><option value="Block" class="opt-Block">⏸ Block</option></select></td><td>2025-06-14 09:12</td></tr>
+                      <tr><td><input type="checkbox" class="pl-cb" checked></td><td class="font-medium text-[rgba(var(--o-grey-14),0.85)]">内存热插拔</td><td>MEM_HOTPLUG_FUNC_001</td><td>内存</td><td><span class="badge badge-blue">Level 0</span></td><td>可靠性</td><td>系统运行中</td><td>触发内存热插拔事件</td><td>内存识别正常</td><td>D06:./test_cases/memory/hotplug/test_hotplug.py</td><td>wWX1116002</td><td><span class="badge badge-gray">手动</span></td><td><select class="exec-select opt-Block"><option value="Pass" class="opt-Pass">✓ Pass</option><option value="Fail" class="opt-Fail">✕ Fail</option><option value="Block" class="opt-Block" selected>⏸ Block</option></select></td><td>2025-06-13 16:45</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- 底部总控: 一键执行 -->
+              <div class="card p-6 text-center">
+                <button class="btn btn-primary px-10 py-3 text-base font-semibold" onclick="executePipeline()" id="pipelineExecBtn" style="border-radius:24px;height:auto;">🚀 一键执行流水线</button>
+                <div id="pipelineExecResult" class="hidden mt-4"></div>
+                <div id="pipelineErrorPanel" class="hidden mt-4"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!--  一级面板 B: 全局补丁看板                                          -->
+      <!-- ================================================================ -->
+      <section id="page-patchpad" class="level1-page hidden">
+        <div class="card p-4 mb-4">
+          <div class="flex items-center justify-between mb-3"><h2 class="text-base font-semibold">全量补丁看板</h2><div class="flex items-center gap-2"><button class="btn btn-outline btn-xs" onclick="openExcelImportModal()">Excel 批量导入</button><button class="btn btn-outline btn-xs" onclick="openExportPatchModal()">导出补丁</button><button class="btn btn-primary btn-sm">+ 录入新补丁全域资产</button><button class="btn btn-ghost btn-xs text-[rgb(var(--o-red-6))]" onclick="confirm('确认删除所选补丁？')">批量删除</button></div></div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <select class="filter-select"><option>全部补丁模块</option><option>ACC</option><option>PCIE</option><option>内存</option></select>
+            <select class="filter-select"><option>全部主键</option><option>321138</option><option>321139</option><option>324123</option></select>
+            <select class="filter-select"><option>全部补丁类型</option><option>Bug_4</option><option>Bug_5</option><option>Bug_7</option></select>
+            <select class="filter-select"><option>全部产品版本</option><option>950</option><option>950Pro</option></select>
+            <select class="filter-select"><option>全部合入状态</option><option>已合入</option><option>未合入</option></select>
+            <select class="filter-select"><option>全部华为仓库状态</option><option>全合入</option><option>部分合入</option><option>未合入</option></select>
+            <select class="filter-select"><option>全部 OE Merge tag</option><option>v6.18-rc1</option></select>
+            <select class="filter-select"><option>全部 upstream Merge tag</option><option>v6.18-rc1</option></select>
+          </div>
+        </div>
+        <div class="card overflow-hidden">
+          <div class="overflow-x-auto" style="max-height:560px;overflow-y:auto;">
+            <table class="data-table text-xs" style="min-width:3000px;">
+              <thead>
+                <tr>
+                  <th class="w-8"><input type="checkbox" onchange="document.querySelectorAll('.global-patch-cb').forEach(c=>c.checked=this.checked)"></th>
+                  <th>概述(SR粒度)</th><th>功能介绍(AR粒度)</th><th>主键</th><th>补丁类型</th><th>产品版本</th><th>用户态or内核态</th><th>补丁模块</th><th>关联社区issue</th><th style="min-width:140px;">Commit OE</th><th style="min-width:120px;">PR的前、后置补丁</th><th style="min-width:140px;">OE PR</th><th>OE Merge tag</th><th style="min-width:140px;">Commit upstream</th><th>upstream Merge tag</th><th>是否合入</th><th>客户影响</th><th>华为仓库合入状态</th><th>客户侧合入状态</th><th>合入版本</th><th>OS发布版本</th><th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><input type="checkbox" class="global-patch-cb"></td><td class="font-medium">DAA算子内核态驱动支持</td><td>内核态ZIP驱动支持hash-agg</td><td><a class="link-blue" href="#" onclick="filterByPatchKey(this)">321138</a></td><td><span class="badge badge-red">Bug_4</span></td><td>950</td><td><span class="badge badge-blue">内核态</span></td><td>ACC</td><td><a class="link-blue" href="#">#13916</a></td><td><a class="link-blue" href="#">crypto: hisilicon - enable error...</a></td><td>6.6.0-94</td><td><a class="link-blue" href="#">PR/16483</a></td><td>v6.18-rc1</td><td><a class="link-blue" href="#">80736a97...</a></td><td>v6.18-rc1</td><td><span class="badge badge-green">已合入</span></td><td>—</td><td><span class="badge badge-green">全合入</span></td><td><span class="badge badge-green">已合入</span></td><td>6.6.0-94</td><td>openEuler-24.03-LTS</td><td><button class="btn btn-ghost btn-xs">编辑</button><button class="btn btn-ghost btn-xs text-[rgb(var(--o-red-6))]">删除</button></td></tr>
+                <tr><td><input type="checkbox" class="global-patch-cb"></td><td class="font-medium">DAA算子内核态驱动支持</td><td>内核态ZIP驱动支持hash-agg</td><td><a class="link-blue" href="#" onclick="filterByPatchKey(this)">321139</a></td><td><span class="badge badge-red">Bug_5</span></td><td>950</td><td><span class="badge badge-blue">内核态</span></td><td>ACC</td><td><a class="link-blue" href="#">#14005</a></td><td><a class="link-blue" href="#">crypto: hisilicon/zip - do not expose...</a></td><td>—</td><td><a class="link-blue" href="#">PR/16483</a></td><td>—</td><td>—</td><td>—</td><td><span class="badge badge-gray">未合入</span></td><td>—</td><td><span class="badge badge-yellow">部分合入</span></td><td><span class="badge badge-gray">待录入</span></td><td>—</td><td>openEuler-24.03-LTS</td><td><button class="btn btn-ghost btn-xs">编辑</button><button class="btn btn-ghost btn-xs text-[rgb(var(--o-red-6))]">删除</button></td></tr>
+                <tr><td><input type="checkbox" class="global-patch-cb"></td><td class="font-medium">DAA算子内核态驱动支持</td><td>内核态ZIP驱动支持hash-agg</td><td><a class="link-blue" href="#" onclick="filterByPatchKey(this)">324123</a></td><td><span class="badge badge-red">Bug_7</span></td><td>950</td><td><span class="badge badge-blue">内核态</span></td><td>ACC</td><td><a class="link-blue" href="#">#14218</a></td><td><a class="link-blue" href="#">misc: uacce - fix null pointer...</a></td><td>—</td><td><a class="link-blue" href="#">PR/18980</a></td><td>—</td><td>—</td><td>—</td><td><span class="badge badge-green">已合入</span></td><td>—</td><td><span class="badge badge-red">未合入</span></td><td><span class="badge badge-yellow">冲突</span></td><td>—</td><td>openEuler-24.03-LTS</td><td><button class="btn btn-ghost btn-xs">编辑</button><button class="btn btn-ghost btn-xs text-[rgb(var(--o-red-6))]">删除</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="mt-3">
+          <textarea id="globalPatchLog" class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded p-3 text-xs font-mono" rows="5" readonly placeholder="全局补丁合入日志将显示在此处..."></textarea>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!--  一级面板 C: 全局用例看板                                          -->
+      <!-- ================================================================ -->
+      <section id="page-casepad" class="level1-page hidden">
+        <div class="card p-4 mb-4">
+          <div class="flex items-center justify-between mb-3"><h2 class="text-base font-semibold">全量用例看板</h2><div class="flex items-center gap-2"><button class="btn btn-outline btn-xs" onclick="openExcelImportModal()">Excel 批量导入</button><button class="btn btn-outline btn-xs" onclick="openExportCaseModal()">导出用例</button><button class="btn btn-primary btn-sm">+ 增加新用例实体</button><button class="btn btn-ghost btn-xs text-[rgb(var(--o-red-6))]" onclick="confirm('确认删除所选用例？')">批量删除</button></div></div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <select class="filter-select"><option>全部用例模块</option><option>PCIE</option><option>ACC</option><option>内存</option></select>
+            <select class="filter-select"><option>全部用例级别</option><option>Level 0</option><option>Level 1</option><option>Level 2</option><option>Level 3</option></select>
+            <select class="filter-select"><option>全部测试类型</option><option>功能</option><option>性能</option><option>可靠性</option></select>
+            <select class="filter-select"><option>全部自动化状态</option><option>自动</option><option>手动</option></select>
+            <select class="filter-select"><option>全部用例执行结果</option><option>Pass</option><option>Fail</option><option>Block</option></select>
+          </div>
+        </div>
+        <div class="card overflow-hidden">
+          <div class="overflow-x-auto" style="max-height:560px;overflow-y:auto;">
+            <table class="data-table text-xs" style="min-width:2200px;">
+              <thead>
+                <tr>
+                  <th class="w-8"><input type="checkbox" onchange="document.querySelectorAll('.global-case-cb').forEach(c=>c.checked=this.checked)"></th>
+                  <th>用例名称</th><th>用例编号</th><th>用例模块</th><th>用例级别</th><th>测试类型</th><th style="min-width:130px;">预置条件</th><th style="min-width:130px;">测试步骤</th><th style="min-width:130px;">预期结果</th><th style="min-width:200px;">自动化脚本路径</th><th>执行人</th><th>自动化状态</th><th style="min-width:120px;">用例执行结果</th><th style="min-width:120px;">最后执行时间</th><th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><input type="checkbox" class="global-case-cb"></td><td class="font-medium">DPC中断</td><td>PCIE_DPC_FUNC_003</td><td>PCIE</td><td><span class="badge badge-yellow">Level 2</span></td><td>功能</td><td>单板正常启动</td><td>lspci 查询DPC cap</td><td>中断注册成功</td><td>D06:./test_cases/pcie/DPC/test_func.py</td><td>wWX1116002</td><td><span class="badge badge-green">自动</span></td><td><select class="exec-select opt-Pass"><option value="Pass" class="opt-Pass">✓ Pass</option><option value="Fail" class="opt-Fail">✕ Fail</option><option value="Block" class="opt-Block">⏸ Block</option></select></td><td>2025-06-15 14:30</td><td><button class="btn btn-ghost btn-xs">编辑</button><button class="btn btn-ghost btn-xs text-[rgb(var(--o-red-6))]">删除</button></td></tr>
+                <tr><td><input type="checkbox" class="global-case-cb"></td><td class="font-medium">PCIe链路训练</td><td>PCIE_LTSSM_FUNC_007</td><td>PCIE</td><td><span class="badge badge-purple">Level 1</span></td><td>性能</td><td>链路建立</td><td>检查LTSSM状态</td><td>状态机正常</td><td>D06:./test_cases/pcie/LTSSM/test_ltssm.py</td><td>wWX1116003</td><td><span class="badge badge-green">自动</span></td><td><select class="exec-select opt-Fail"><option value="Pass" class="opt-Pass">✓ Pass</option><option value="Fail" class="opt-Fail" selected>✕ Fail</option><option value="Block" class="opt-Block">⏸ Block</option></select></td><td>2025-06-14 09:12</td><td><button class="btn btn-ghost btn-xs">编辑</button><button class="btn btn-ghost btn-xs text-[rgb(var(--o-red-6))]">删除</button></td></tr>
+                <tr><td><input type="checkbox" class="global-case-cb"></td><td class="font-medium">内存热插拔</td><td>MEM_HOTPLUG_FUNC_001</td><td>内存</td><td><span class="badge badge-blue">Level 0</span></td><td>可靠性</td><td>系统运行中</td><td>触发热插拔</td><td>内存识别正常</td><td>D06:./test_cases/memory/hotplug/test.py</td><td>wWX1116002</td><td><span class="badge badge-gray">手动</span></td><td><select class="exec-select opt-Block"><option value="Pass" class="opt-Pass">✓ Pass</option><option value="Fail" class="opt-Fail">✕ Fail</option><option value="Block" class="opt-Block" selected>⏸ Block</option></select></td><td>2025-06-13 16:45</td><td><button class="btn btn-ghost btn-xs">编辑</button><button class="btn btn-ghost btn-xs text-[rgb(var(--o-red-6))]">删除</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="mt-3">
+          <textarea id="globalCaseLog" class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded p-3 text-xs font-mono" rows="4" readonly placeholder="全局用例执行日志将显示在此处..."></textarea>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!--  一级面板 D: 个人中心                                              -->
+      <!-- ================================================================ -->
+      <section id="page-profile" class="level1-page hidden">
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="text-lg font-semibold">个人中心</h2>
+          <!-- 退出登录按钮已移除(无登录) -->
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="card p-4"><h3 class="text-sm font-semibold mb-4 flex items-center gap-2"><svg class="w-4 h-4 text-[rgb(var(--o-brand-6))]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>个人信息</h3><div class="space-y-4 text-sm"><div class="flex items-center gap-4"><div class="w-16 h-16 rounded-full bg-[rgb(var(--o-brand-6))] flex items-center justify-center text-white text-xl font-bold">AD</div><div><div class="text-base font-semibold">Admin_Manager</div><div class="text-xs text-[rgba(var(--o-grey-14),0.55)]">admin@openeuler.org</div></div></div><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">用户名</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm bg-[rgb(var(--o-grey-2))] text-[rgba(var(--o-grey-14),0.55)]" value="Admin_Manager" readonly></div><div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">所属角色</label><div><span class="badge badge-gold text-sm px-3 py-1">管理者</span></div></div></div></div></div>
+          <div class="card p-4"><h3 class="text-sm font-semibold mb-4 flex items-center gap-2"><svg class="w-4 h-4 text-[rgb(var(--o-brand-6))]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.573-1.066z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>账号设置</h3><div class="space-y-4 text-sm"><div class="flex items-center justify-between py-2 border-b border-[rgb(var(--o-grey-2))]"><div><span class="font-medium">邮箱地址</span><div class="text-xs text-[rgba(var(--o-grey-14),0.55)] mt-0.5">admin@openeuler.org</div></div><button class="btn btn-outline btn-xs">解除绑定</button></div><div class="flex items-center justify-between py-2"><div><span class="font-medium">绑定手机</span><div class="text-xs text-[rgba(var(--o-grey-14),0.55)] mt-0.5">138****1234</div></div><button class="btn btn-outline btn-xs">解除绑定</button></div></div></div>
+          <div class="card p-4"><h3 class="text-sm font-semibold mb-4 flex items-center gap-2"><svg class="w-4 h-4 text-[rgb(var(--o-brand-6))]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>第三方账号绑定</h3><div class="space-y-4 text-sm"><div class="flex items-center justify-between py-2 border-b border-[rgb(var(--o-grey-2))]"><div class="flex items-center gap-2"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg><span class="font-medium">GitHub</span></div><span class="text-xs text-[rgb(var(--o-green-6))] flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-[rgb(var(--o-green-6))]"></span>已绑定</span></div><div class="flex items-center justify-between py-2"><div class="flex items-center gap-2"><svg class="w-5 h-5 text-[rgb(var(--o-brand-6))]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg><span class="font-medium">GitCode</span></div><button class="btn btn-outline btn-xs">绑定</button></div></div></div>
+          <div class="card p-4"><h3 class="text-sm font-semibold mb-4 flex items-center gap-2"><svg class="w-4 h-4 text-[rgb(var(--o-brand-6))]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>协议签署</h3><div class="text-sm"><div class="flex items-center justify-between py-3"><div><div class="font-medium">《使能提效平台合规协议》</div><div class="text-xs text-[rgba(var(--o-grey-14),0.55)] mt-1">已于 2026-05 签署</div></div><a class="link-blue text-xs" href="#" onclick="event.preventDefault()">查看协议</a></div><div class="bg-[rgb(var(--o-green-1))] border border-[rgb(var(--o-green-1))] rounded p-3 text-xs text-[rgb(var(--o-green-6))] flex items-center gap-2"><span>✓</span> 协议已签署，无需重复操作</div></div></div>
+        </div>
+        <!-- 权限管理 -->
+        <div class="card p-4 mt-4"><h3 class="text-sm font-semibold mb-4 flex items-center gap-2"><svg class="w-4 h-4 text-[rgb(var(--o-brand-6))]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>权限管理</h3>
+          <div class="mb-5">
+            <div class="flex items-center justify-between mb-2"><h4 class="text-xs font-semibold text-[rgba(var(--o-grey-14),0.55)] uppercase tracking-wide">管理者名单</h4><div class="flex items-center gap-2"><input class="w-48 border border-[rgba(var(--o-grey-14),0.1)] rounded px-2 py-1 text-xs outline-none focus:border-[rgb(var(--o-brand-6))]" placeholder="搜索管理者..."><button class="btn btn-primary btn-xs">+ 增加管理者</button></div></div>
+            <div class="overflow-x-auto border border-[rgba(var(--o-grey-14),0.1)] rounded"><table class="data-table text-xs"><thead><tr><th>姓名</th><th>邮箱</th><th>操作</th></tr></thead><tbody><tr><td class="font-medium">Admin_Manager</td><td>admin@openeuler.org</td><td><button class="btn btn-ghost btn-xs text-[rgb(var(--o-red-6))]">移除</button></td></tr><tr><td class="font-medium">Zhang Wei</td><td>zhangwei@huawei.com</td><td><button class="btn btn-ghost btn-xs text-[rgb(var(--o-red-6))]">移除</button></td></tr><tr><td class="font-medium">Li Ming</td><td>liming@openeuler.org</td><td><button class="btn btn-ghost btn-xs text-[rgb(var(--o-red-6))]">移除</button></td></tr></tbody></table></div>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-2"><h4 class="text-xs font-semibold text-[rgba(var(--o-grey-14),0.55)] uppercase tracking-wide">用户名单</h4><div class="flex items-center gap-2"><input class="w-48 border border-[rgba(var(--o-grey-14),0.1)] rounded px-2 py-1 text-xs outline-none focus:border-[rgb(var(--o-brand-6))]" placeholder="搜索用户..."><button class="btn btn-primary btn-xs">+ 增加用户</button></div></div>
+            <div class="overflow-x-auto border border-[rgba(var(--o-grey-14),0.1)] rounded"><table class="data-table text-xs"><thead><tr><th>用户名</th><th>邮箱</th><th>所属项目</th><th>操作</th></tr></thead><tbody><tr><td class="font-medium">Wang Xiao</td><td>wangxiao@example.com</td><td>openEuler-24.03-LTS</td><td><button class="btn btn-ghost btn-xs">编辑所属项目</button><button class="btn btn-ghost btn-xs text-[rgb(var(--o-red-6))]">移除</button></td></tr><tr><td class="font-medium">Chen Yu</td><td>chenyu@example.com</td><td>openEuler-22.03-LTS</td><td><button class="btn btn-ghost btn-xs">编辑所属项目</button><button class="btn btn-ghost btn-xs text-[rgb(var(--o-red-6))]">移除</button></td></tr><tr><td class="font-medium">Sun Peng</td><td>sunpeng@example.com</td><td>openEuler-24.03-LTS</td><td><button class="btn btn-ghost btn-xs">编辑所属项目</button><button class="btn btn-ghost btn-xs text-[rgb(var(--o-red-6))]">移除</button></td></tr></tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /page-content -->
+  </main>
+</div><!-- /app-layout -->
+</div><!-- /#main-system -->
+
+<script>
+var batchMergeClickCount = 0;
+var executeClickCount = 0;
+var pipelineClickCount = 0;
+
+function switchLevel1(targetId, btnEl) {
+  document.querySelectorAll('.level1-page').forEach(function(p) { p.classList.add('hidden'); });
+  document.getElementById(targetId).classList.remove('hidden');
+  document.querySelectorAll('.nav-l1').forEach(function(n) {
+    n.classList.remove('bg-[rgb(var(--o-brand-1))]','text-[rgb(var(--o-brand-6))]','border-l-2','border-[rgb(var(--o-brand-6))]');
+    n.classList.add('text-[rgba(var(--o-grey-14),0.55)]');
+  });
+  if (btnEl) {
+    btnEl.classList.remove('text-[rgba(var(--o-grey-14),0.55)]');
+    btnEl.classList.add('bg-[rgb(var(--o-brand-1))]','text-[rgb(var(--o-brand-6))]','border-l-2','border-[rgb(var(--o-brand-6))]');
+  }
+}
+
+function switchLevel2(subId, btnEl) {
+  document.querySelectorAll('.sub-pane').forEach(function(p) { p.classList.add('hidden'); });
+  document.getElementById(subId).classList.remove('hidden');
+  document.querySelectorAll('.sub-tab-horiz').forEach(function(n) {
+    n.classList.remove('border-[rgb(var(--o-brand-6))]','text-[rgb(var(--o-brand-6))]','bg-white');
+    n.classList.add('border-transparent','text-[rgba(var(--o-grey-14),0.55)]');
+  });
+  btnEl.classList.remove('border-transparent','text-[rgba(var(--o-grey-14),0.55)]');
+  btnEl.classList.add('border-[rgb(var(--o-brand-6))]','text-[rgb(var(--o-brand-6))]','bg-white');
+}
+
+function selectStatus(el) {
+  document.querySelectorAll('.status-badge').forEach(function(b) {
+    b.className = 'badge badge-gray status-badge';
+  });
+  el.className = 'badge badge-blue status-badge';
+}
+
+function updateCaseCount() {
+  var n = document.querySelectorAll('#subtab3 .case-cb:checked').length;
+  var el = document.getElementById('caseSelectedCount');
+  if (el) el.textContent = '已选 ' + n + ' 条';
+}
+
+function executeSelectedCases() {
+  executeClickCount++;
+  var checked = document.querySelectorAll('#subtab3 .case-cb:checked');
+  if (checked.length === 0) { alert('请先勾选用例'); return; }
+  var isOdd = executeClickCount % 2 === 1;
+  var logBox = document.getElementById('caseExecLog');
+  
+  checked.forEach(function(cb) {
+    var row = cb.closest('tr'); if (!row) return;
+    var sel = row.querySelector('.exec-select');
+    var tds = row.querySelectorAll('td');
+    if (!sel || !tds[13]) return;
+    if (isOdd) {
+      sel.value = 'Pass'; sel.className = 'exec-select opt-Pass';
+      tds[13].textContent = new Date().toLocaleString('zh-CN',{hour12:false}).replace(/\//g,'-');
+    } else {
+      var failOutcomes = ['Fail','Fail','Block'];
+      var r = failOutcomes[Math.floor(Math.random() * failOutcomes.length)];
+      sel.value = r; sel.className = 'exec-select opt-'+r;
+      tds[13].textContent = new Date().toLocaleString('zh-CN',{hour12:false}).replace(/\//g,'-');
+    }
+  });
+  
+  if (logBox) {
+    if (isOdd) {
+      logBox.value = '✓ 执行成功: 已选 ' + checked.length + ' 条用例全部通过 (Pass)\n时间: ' + new Date().toLocaleString('zh-CN',{hour12:false}).replace(/\//g,'-');
+      logBox.className = 'w-full border border-[rgba(var(--o-grey-14),0.1)] rounded p-3 text-xs font-mono text-[rgb(var(--o-green-6))] bg-[rgb(var(--o-green-1))]';
+    } else {
+      logBox.value = '✕ 执行失败: ' + checked.length + ' 条用例出现 Fail/Block\n错误详情: 用例执行超时或环境异常导致阻断\n建议: 检查测试环境后重试';
+      logBox.className = 'w-full border border-[rgba(var(--o-grey-14),0.1)] rounded p-3 text-xs font-mono text-[rgb(var(--o-red-6))] bg-[rgb(var(--o-red-1))]';
+    }
+  }
+}
+
+function batchMerge() {
+  batchMergeClickCount++;
+  var checked = document.querySelectorAll('#subtab2 .row-cb:checked');
+  var logBox = document.getElementById('batchMergeLog');
+  if (checked.length === 0) { alert('请先勾选补丁'); return; }
+  
+  var isOdd = batchMergeClickCount % 2 === 1;
+  
+  if (isOdd) {
+    var prLinks = [];
+    checked.forEach(function(cb) {
+      var row = cb.closest('tr'); if (!row) return;
+      var tds = row.querySelectorAll('td');
+      if (tds[15]) tds[15].innerHTML = '<span class="badge badge-green">已合入</span>';
+      if (tds[17]) tds[17].innerHTML = '<span class="badge badge-green">全合入</span>';
+      var key = tds[3] ? tds[3].textContent.trim() : 'unknown';
+      prLinks.push('- PR #' + key + ' [https://gitcode.com/openeuler/kernel/pull/' + key + '](追溯链接)');
+      cb.checked = false;
+    });
+    if (logBox) {
+      logBox.value = '✓ 合入成功! 已为 ' + checked.length + ' 个补丁生成 PR 追溯链接:\n' + prLinks.join('\n');
+      logBox.className = 'w-full border border-[rgba(var(--o-grey-14),0.1)] rounded p-3 text-xs font-mono text-[rgb(var(--o-green-6))] bg-[rgb(var(--o-green-1))]';
+    }
+  } else {
+    if (logBox) {
+      logBox.value = '✕ 合入失败 — 代码冲突与适配报错日志\n━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
+      checked.forEach(function(cb) {
+        var row = cb.closest('tr'); if (!row) return;
+        var tds = row.querySelectorAll('td');
+        var key = tds[3] ? tds[3].textContent.trim() : 'unknown';
+        logBox.value += '\n## 补丁 #' + key + '\n';
+        logBox.value += '- 状态: `CONFLICT`\n';
+        logBox.value += '- 冲突文件: `drivers/xxx/xxx.c` (第 142-156 行)\n';
+        logBox.value += '- 建议: 手动合并后重新提交\n';
+      });
+      logBox.className = 'w-full border border-[rgba(var(--o-grey-14),0.1)] rounded p-3 text-xs font-mono text-[rgb(var(--o-red-6))] bg-[rgb(var(--o-red-1))]';
+    }
+  }
+}
+
+function filterByPatchKey(el) {
+  var key = el.textContent.trim();
+  var tab3Btn = document.querySelector('[data-sub="subtab3"]');
+  if (tab3Btn) tab3Btn.click();
+  var logBox = document.getElementById('caseExecLog');
+  if (logBox) {
+    logBox.value = '🔍 已按补丁主键 "' + key + '" 过滤用例列表\n提示: 此处应有后端返回的关联用例数据';
+    logBox.className = 'w-full border border-[rgba(var(--o-grey-14),0.1)] rounded p-3 text-xs font-mono text-[rgb(var(--o-brand-6))] bg-[rgb(var(--o-brand-1))]';
+  }
+}
+
+function jumpToPipeline() {
+  var checked = document.querySelectorAll('#subtab3 .case-cb:checked');
+  if (checked.length === 0) { alert('请先勾选用例'); return; }
+  var tab4Btn = document.querySelector('[data-sub="subtab4"]');
+  if (tab4Btn) tab4Btn.click();
+  setTimeout(function() {
+    // Inherit checked cases: uncheck all PL checkboxes first, then check matching ones
+    document.querySelectorAll('#pipelineCaseTable .pl-cb').forEach(function(c) { c.checked = false; });
+    checked.forEach(function(cb) {
+      var row = cb.closest('tr');
+      if (!row) return;
+      var name = row.querySelector('td:nth-child(2)') ? row.querySelector('td:nth-child(2)').textContent.trim() : '';
+      document.querySelectorAll('#pipelineCaseTable .pl-cb').forEach(function(pc) {
+        var pr = pc.closest('tr');
+        if (pr && pr.querySelector('td:nth-child(2)') && pr.querySelector('td:nth-child(2)').textContent.trim() === name) {
+          pc.checked = true;
+        }
+      });
+    });
+  }, 100);
+}
+
+function openNewProjectModal() {
+  document.getElementById('newProjectModal').classList.remove('hidden');
+}
+function closeNewProjectModal() {
+  document.getElementById('newProjectModal').classList.add('hidden');
+}
+function addDevDate() {
+  addTimelineDevDate();
+}
+function openNewPatchModal() {
+  document.getElementById('newPatchModal').classList.remove('hidden');
+}
+function closeNewPatchModal() {
+  document.getElementById('newPatchModal').classList.add('hidden');
+}
+function openEditPatchModal(btn) {
+  document.getElementById('editPatchModal').classList.remove('hidden');
+}
+function closeEditPatchModal() {
+  document.getElementById('editPatchModal').classList.add('hidden');
+}
+function openExcelImportModal() {
+  document.getElementById('excelImportModal').classList.remove('hidden');
+}
+function closeExcelImportModal() {
+  document.getElementById('excelImportModal').classList.add('hidden');
+}
+function openExportPatchModal() {
+  document.getElementById('exportPatchModal').classList.remove('hidden');
+}
+function closeExportPatchModal() {
+  document.getElementById('exportPatchModal').classList.add('hidden');
+}
+function openExportCaseModal() {
+  document.getElementById('exportCaseModal').classList.remove('hidden');
+}
+function closeExportCaseModal() {
+  document.getElementById('exportCaseModal').classList.add('hidden');
+}
+function batchDeletePatch() {
+  var checked = document.querySelectorAll('#subtab2 .row-cb:checked');
+  if (checked.length === 0) { alert('请先勾选要删除的补丁'); return; }
+  if (confirm('确认删除 ' + checked.length + ' 条补丁？')) {
+    checked.forEach(function(cb) { var tr = cb.closest('tr'); if (tr) tr.remove(); });
+  }
+}
+
+function executePipeline() {
+  pipelineClickCount++;
+  var btn = document.getElementById('pipelineExecBtn');
+  btn.disabled = true; btn.textContent = '⏳ 流水线执行中...';
+  var pkgCard = document.querySelector('#subtab4 .step-card:first-child');
+  var isoCard = document.querySelector('#subtab4 .step-card:last-child');
+  var isOdd = pipelineClickCount % 2 === 1;
+  var resultEl = document.getElementById('pipelineExecResult');
+  var errorEl = document.getElementById('pipelineErrorPanel');
+
+  setTimeout(function() {
+    pkgCard.className = 'step-card done flex-1';
+    pkgCard.querySelector('.badge').className = 'badge badge-green mt-1';
+
+    if (isOdd) {
+      isoCard.className = 'step-card done flex-1';
+      isoCard.querySelector('.badge').className = 'badge badge-green mt-1';
+      btn.disabled = false; btn.textContent = '🚀 一键执行流水线';
+      resultEl.className = 'mt-4 p-4 bg-[rgb(var(--o-green-1))] border border-[rgb(var(--o-green-1))] rounded';
+      resultEl.innerHTML = '<div class="flex items-center gap-2 text-[rgb(var(--o-green-6))] font-medium"><span>✓</span> 构建成功</div><div class="mt-2 text-xs space-y-1"><div>批次/构建 ID: <span class="font-mono">#PKG-ISO-' + Math.floor(1000+Math.random()*9000) + '</span></div><div><a class="link-blue" href="#">ISO 镜像下载地址</a></div><div><a class="link-blue" href="#">内核 RPM 包下载地址</a></div></div>';
+      resultEl.classList.remove('hidden');
+      errorEl.classList.add('hidden');
+      var pipeLog = document.getElementById('caseExecLog');
+      if (pipeLog) {
+        pipeLog.value = '✓ 流水线执行成功\n构建完成，用例全部通过。\n时间: ' + new Date().toLocaleString('zh-CN',{hour12:false}).replace(/\//g,'-');
+        pipeLog.className = 'w-full border border-[rgba(var(--o-grey-14),0.1)] rounded p-3 text-xs font-mono text-[rgb(var(--o-green-6))] bg-[rgb(var(--o-green-1))]';
+      }
+    } else {
+      isoCard.className = 'step-card pending flex-1';
+      isoCard.querySelector('.badge').className = 'badge badge-red mt-1';
+      isoCard.querySelector('.badge').textContent = '构建失败';
+      btn.disabled = false; btn.textContent = '🚀 一键执行流水线';
+      resultEl.classList.add('hidden');
+      errorEl.className = 'mt-4 p-4 bg-[rgb(var(--o-red-1))] border border-[rgb(var(--o-red-1))] rounded';
+      errorEl.innerHTML = '<div class="flex items-center gap-2 text-[rgb(var(--o-red-6))] font-medium"><span>✕</span> 流水线执行失败</div><div class="mt-2 text-xs space-y-2"><div class="border border-[rgb(var(--o-red-1))] rounded p-3 bg-white"><pre class="text-[rgb(var(--o-red-6))] font-mono text-xs">[ERROR] ISO 组装步骤异常退出 (exit code 1)\n[ERROR] 文件系统校验失败: /mnt/iso/rootfs.img 损坏</pre></div><button class="btn btn-outline btn-xs" onclick="alert(\'错误日志详情:\n[ERROR] ISO build failed at step 2\n[ERROR] rootfs.img checksum mismatch\n[ERROR] Build aborted after 42.3s\n[WARN] 3 test case(s) blocked\n建议: 检查磁盘空间和文件完整性后重试\')">📋 查看详细错误日志</button><button class="btn btn-primary btn-xs" onclick="pipelineClickCount = 0; executePipeline();">🔄 重试</button></div>';
+      errorEl.classList.remove('hidden');
+    }
+  }, 2000);
+}
+function viewLinkedCases() {
+  var checked = document.querySelectorAll('#subtab2 .row-cb:checked');
+  if (checked.length === 0) { alert('请先勾选补丁'); return; }
+  var keys = [];
+  checked.forEach(function(cb) {
+    var row = cb.closest('tr'); if (!row) return;
+    var tds = row.querySelectorAll('td');
+    if (tds[3]) keys.push(tds[3].textContent.trim());
+  });
+  var tab3Btn = document.querySelector('[data-sub="subtab3"]');
+  if (tab3Btn) tab3Btn.click();
+  var logBox = document.getElementById('caseExecLog');
+  if (logBox) {
+    logBox.value = '🔍 已按补丁主键 [' + keys.join(', ') + '] 过滤关联用例\n提示: 此处应有后端返回的关联用例数据';
+    logBox.className = 'w-full border border-[rgba(var(--o-grey-14),0.1)] rounded p-3 text-xs font-mono text-[rgb(var(--o-brand-6))] bg-[rgb(var(--o-brand-1))]';
+  }
+}
+function batchDeleteCase() {
+  var checked = document.querySelectorAll('#subtab3 .case-cb:checked');
+  if (checked.length === 0) { alert('请先勾选用例'); return; }
+  if (confirm('确认删除 ' + checked.length + ' 条用例？')) {
+    checked.forEach(function(cb) { var tr = cb.closest('tr'); if (tr) tr.remove(); });
+  }
+}
+function addTimelineDevDate() {
+  var list = document.getElementById('devDateList');
+  if (!list) return;
+  var div = document.createElement('div');
+  div.className = 'text-xs text-[rgba(var(--o-grey-14),0.55)] mt-1 flex items-center gap-2';
+  div.innerHTML = '📅 <input type="date" class="border border-[rgba(var(--o-grey-14),0.1)] rounded px-1 py-0.5 text-xs w-28"> ~ <input type="date" class="border border-[rgba(var(--o-grey-14),0.1)] rounded px-1 py-0.5 text-xs w-28"> <button class="text-[rgb(var(--o-red-6))] hover:underline text-xs" onclick="this.parentElement.remove()">删除</button>';
+  list.appendChild(div);
+}
+</script>
+
+<!-- ================================================================ -->
+<!--  模态框: 新建项目                                                  -->
+<!-- ================================================================ -->
+<div id="newProjectModal" class="hidden fixed inset-0 z-50 flex items-center justify-center modal-mask" onclick="if(event.target===this)closeNewProjectModal()">
+  <div class="bg-white rounded modal-card w-[680px] max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-[rgba(var(--o-grey-14),0.1)]">
+      <h3 class="text-base font-semibold">新建项目管理</h3>
+      <button class="text-[rgba(var(--o-grey-14),0.55)] hover:text-[rgba(var(--o-grey-14),0.85)] text-xl leading-none" onclick="closeNewProjectModal()">&times;</button>
+    </div>
+    <div class="p-6 space-y-5">
+      <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">项目名称</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" placeholder="例如: openEuler-25.03-LTS 使能项目"></div>
+      <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">项目描述</label><textarea class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" rows="2" placeholder="简要描述项目目标..."></textarea></div>
+      <div class="grid grid-cols-2 gap-4">
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">OS / 内核版本</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" placeholder="例如: 6.6.0"></div>
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">产品版本</label><select class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm"><option>950</option><option>950Pro</option></select></div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">CPU 架构</label><select class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm"><option>aarch64</option><option>x86_64</option></select></div>
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">关联公司</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" placeholder="例如: 华为"></div>
+      </div>
+      <div>
+        <label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-2">时间计划</label>
+        <div id="devDateContainer" class="space-y-2">
+          <div class="flex items-center gap-2"><label class="text-xs text-[rgba(var(--o-grey-14),0.55)] shrink-0">启动日期:</label><input type="date" class="border border-[rgba(var(--o-grey-14),0.1)] rounded px-2 py-1 text-xs flex-1"></div>
+          <div class="flex items-center gap-2"><label class="text-xs text-[rgba(var(--o-grey-14),0.55)] shrink-0">预定交付日期:</label><input type="date" class="border border-[rgba(var(--o-grey-14),0.1)] rounded px-2 py-1 text-xs flex-1"></div>
+        </div>
+        <button class="btn btn-ghost btn-xs mt-2" onclick="addDevDate()">+ 增加开发日期</button>
+      </div>
+    </div>
+    <div class="flex items-center justify-end gap-3 px-6 py-4 border-t border-[rgba(var(--o-grey-14),0.1)]">
+      <button class="btn btn-outline btn-sm" onclick="closeNewProjectModal()">取消</button>
+      <button class="btn btn-primary btn-sm" onclick="alert('项目已创建');closeNewProjectModal()">确认创建</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================ -->
+<!--  模态框: 新增补丁                                                  -->
+<!-- ================================================================ -->
+<div id="newPatchModal" class="hidden fixed inset-0 z-50 flex items-center justify-center modal-mask" onclick="if(event.target===this)closeNewPatchModal()">
+  <div class="bg-white rounded shadow-xl w-[720px] max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-[rgba(var(--o-grey-14),0.1)]">
+      <h3 class="text-base font-semibold">新增补丁</h3>
+      <button class="text-[rgba(var(--o-grey-14),0.55)] hover:text-[rgba(var(--o-grey-14),0.85)] text-xl leading-none" onclick="closeNewPatchModal()">&times;</button>
+    </div>
+    <div class="p-6 space-y-4">
+      <div class="grid grid-cols-3 gap-4">
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">概述(SR粒度)</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" placeholder="请输入概述..."></div>
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">功能介绍(AR粒度)</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" placeholder="请输入功能介绍..."></div>
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">主键</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" placeholder="请输入主键..."></div>
+      </div>
+      <div class="grid grid-cols-3 gap-4">
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">补丁类型</label><select class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm"><option>Bug_4</option><option>Bug_5</option><option>Bug_7</option></select></div>
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">产品版本</label><select class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm"><option>950</option><option>950Pro</option></select></div>
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">用户态or内核态</label><select class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm"><option>内核态</option><option>用户态</option></select></div>
+      </div>
+      <div class="grid grid-cols-3 gap-4">
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">补丁模块</label><select class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm"><option>ACC</option><option>PCIE</option><option>内存</option></select></div>
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">关联社区issue</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" placeholder="#issue-xxxxx"></div>
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">Commit OE</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" placeholder="crypto: hisilicon - ..."></div>
+      </div>
+      <div class="grid grid-cols-3 gap-4">
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">PR的前后置补丁</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" placeholder="6.6.0-94.0.0"></div>
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">OE PR</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" placeholder="https://gitcode.com/..."></div>
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">OE Merge tag</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" placeholder="v6.18-rc1"></div>
+      </div>
+      <div class="grid grid-cols-3 gap-4">
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">Commit upstream</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" placeholder="80736a97..."></div>
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">upstream Merge tag</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" placeholder="v6.18-rc1"></div>
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">合入版本</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" placeholder="6.6.0-94"></div>
+      </div>
+      <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">OS发布版本</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" placeholder="openEuler-24.03-LTS"></div>
+    </div>
+    <div class="flex items-center justify-end gap-3 px-6 py-4 border-t border-[rgba(var(--o-grey-14),0.1)]">
+      <button class="btn btn-outline btn-sm" onclick="closeNewPatchModal()">取消</button>
+      <button class="btn btn-primary btn-sm" onclick="alert('补丁已创建');closeNewPatchModal()">确认创建</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================ -->
+<!--  模态框: 门禁失败错误日志                                           -->
+<!-- ================================================================ -->
+<div id="gateErrorModal" class="hidden fixed inset-0 z-50 flex items-center justify-center modal-mask" onclick="if(event.target===this)closeGateErrorModal()">
+  <div class="bg-white rounded shadow-xl w-[640px]" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-[rgba(var(--o-grey-14),0.1)]">
+      <h3 class="text-base font-semibold">门禁失败 — 详细错误日志</h3>
+      <button class="text-[rgba(var(--o-grey-14),0.55)] hover:text-[rgba(var(--o-grey-14),0.85)] text-xl leading-none" onclick="closeGateErrorModal()">&times;</button>
+    </div>
+    <div class="p-6">
+      <pre class="bg-[rgb(var(--o-grey-13))] text-[rgba(var(--o-grey-1),0.85)] rounded p-4 text-xs font-mono leading-relaxed overflow-x-auto" style="max-height:400px;">
+<span style="color:#F44747;">[ERROR]</span> Compilation failed: kernel/drivers/xxx/xxx.c:142:5
+<span style="color:#F44747;">[ERROR]</span> implicit declaration of function 'xxx_init'
+<span style="color:#CE9178;">[WARN]</span> unused variable 'ret_val' at kernel/drivers/xxx/xxx.c:89
+<span style="color:#569CD6;">[INFO]</span> Build time: 42.3s
+<span style="color:#F44747;">[ERROR]</span> Unit test failure: test_mem_hotplug (line 204)
+<span style="color:#F44747;">[ERROR]</span> AssertionError: expected 0 to equal 1
+<span style="color:#CE9178;">[WARN]</span> 3 test case(s) blocked
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+<span style="color:#D4D4D4;">建议: 请检查代码冲突并在本地修复后重新触发门禁</span></pre>
+    </div>
+    <div class="flex items-center justify-end gap-3 px-6 py-4 border-t border-[rgba(var(--o-grey-14),0.1)]">
+      <button class="btn btn-outline btn-sm" onclick="closeGateErrorModal()">关闭</button>
+      <button class="btn btn-primary btn-sm" onclick="closeGateErrorModal();retryGate()">重试门禁</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================ -->
+<!--  模态框: Excel 批量导入                                              -->
+<!-- ================================================================ -->
+<div id="excelImportModal" class="hidden fixed inset-0 z-50 flex items-center justify-center modal-mask" onclick="if(event.target===this)closeExcelImportModal()">
+  <div class="bg-white rounded shadow-xl w-[560px]" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-[rgba(var(--o-grey-14),0.1)]">
+      <h3 class="text-base font-semibold">Excel 批量导入</h3>
+      <button class="text-[rgba(var(--o-grey-14),0.55)] hover:text-[rgba(var(--o-grey-14),0.85)] text-xl leading-none" onclick="closeExcelImportModal()">&times;</button>
+    </div>
+    <div class="p-6">
+      <div class="border-2 border-dashed border-[rgba(var(--o-grey-14),0.1)] rounded p-10 text-center hover:border-[rgb(var(--o-brand-6))] hover:bg-[rgb(var(--o-brand-1))] cursor-pointer transition-colors" onclick="document.getElementById('excelFileInput').click()">
+        <svg class="w-10 h-10 text-[rgba(var(--o-grey-14),0.35)] mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+        <div class="text-sm text-[rgba(var(--o-grey-14),0.55)]">拖拽 Excel 文件到此处，或<span class="text-[rgb(var(--o-brand-6))] underline ml-1">浏览文件</span></div>
+        <div class="text-xs text-[rgba(var(--o-grey-14),0.35)] mt-2">支持 .xlsx, .xls 格式</div>
+        <input id="excelFileInput" type="file" accept=".xlsx,.xls" class="hidden" onchange="document.querySelector('#excelImportModal .dropzone-label').textContent=this.files[0]?this.files[0].name:'拖拽 Excel 文件到此处，或浏览文件'">
+      </div>
+      <div class="mt-4 flex items-center gap-2 text-xs text-[rgba(var(--o-grey-14),0.55)]">
+        <span>数据模板:</span>
+        <a class="link-blue" href="#" onclick="alert('模板下载中...')">下载导入模板</a>
+      </div>
+    </div>
+    <div class="flex items-center justify-end gap-3 px-6 py-4 border-t border-[rgba(var(--o-grey-14),0.1)]">
+      <button class="btn btn-outline btn-sm" onclick="closeExcelImportModal()">取消</button>
+      <button class="btn btn-primary btn-sm" onclick="alert('导入任务已提交');closeExcelImportModal()">开始导入</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================ -->
+<!--  模态框: 导出补丁                                                  -->
+<!-- ================================================================ -->
+<div id="exportPatchModal" class="hidden fixed inset-0 z-50 flex items-center justify-center modal-mask" onclick="if(event.target===this)closeExportPatchModal()">
+  <div class="bg-white rounded shadow-xl w-[500px]" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-[rgba(var(--o-grey-14),0.1)]">
+      <h3 class="text-base font-semibold">导出补丁</h3>
+      <button class="text-[rgba(var(--o-grey-14),0.55)] hover:text-[rgba(var(--o-grey-14),0.85)] text-xl leading-none" onclick="closeExportPatchModal()">&times;</button>
+    </div>
+    <div class="p-6 space-y-4">
+      <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">导出范围</label><select class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm"><option>全部补丁数据</option><option>当前筛选结果</option><option>已选择补丁</option></select></div>
+      <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">导出格式</label><div class="flex items-center gap-4"><label class="flex items-center gap-1.5 text-sm"><input type="radio" name="exportPatchFormat" checked> Excel (.xlsx)</label><label class="flex items-center gap-1.5 text-sm"><input type="radio" name="exportPatchFormat"> CSV (.csv)</label></div></div>
+      <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">包含列</label><div class="grid grid-cols-3 gap-2 text-xs"><label class="flex items-center gap-1"><input type="checkbox" checked> 概述</label><label class="flex items-center gap-1"><input type="checkbox" checked> 主键</label><label class="flex items-center gap-1"><input type="checkbox" checked> 补丁类型</label><label class="flex items-center gap-1"><input type="checkbox" checked> 产品版本</label><label class="flex items-center gap-1"><input type="checkbox" checked> 补丁模块</label><label class="flex items-center gap-1"><input type="checkbox" checked> 合入状态</label></div></div>
+    </div>
+    <div class="flex items-center justify-end gap-3 px-6 py-4 border-t border-[rgba(var(--o-grey-14),0.1)]">
+      <button class="btn btn-outline btn-sm" onclick="closeExportPatchModal()">取消</button>
+      <button class="btn btn-primary btn-sm" onclick="alert('补丁数据导出中...');closeExportPatchModal()">确认导出</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================ -->
+<!--  模态框: 导出具用例                                                 -->
+<!-- ================================================================ -->
+<div id="exportCaseModal" class="hidden fixed inset-0 z-50 flex items-center justify-center modal-mask" onclick="if(event.target===this)closeExportCaseModal()">
+  <div class="bg-white rounded shadow-xl w-[500px]" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-[rgba(var(--o-grey-14),0.1)]">
+      <h3 class="text-base font-semibold">导出用例</h3>
+      <button class="text-[rgba(var(--o-grey-14),0.55)] hover:text-[rgba(var(--o-grey-14),0.85)] text-xl leading-none" onclick="closeExportCaseModal()">&times;</button>
+    </div>
+    <div class="p-6 space-y-4">
+      <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">导出范围</label><select class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm"><option>全部用例数据</option><option>当前筛选结果</option><option>已选择用例</option></select></div>
+      <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">导出格式</label><div class="flex items-center gap-4"><label class="flex items-center gap-1.5 text-sm"><input type="radio" name="exportCaseFormat" checked> Excel (.xlsx)</label><label class="flex items-center gap-1.5 text-sm"><input type="radio" name="exportCaseFormat"> CSV (.csv)</label></div></div>
+      <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">包含列</label><div class="grid grid-cols-3 gap-2 text-xs"><label class="flex items-center gap-1"><input type="checkbox" checked> 用例名称</label><label class="flex items-center gap-1"><input type="checkbox" checked> 用例编号</label><label class="flex items-center gap-1"><input type="checkbox" checked> 用例模块</label><label class="flex items-center gap-1"><input type="checkbox" checked> 用例级别</label><label class="flex items-center gap-1"><input type="checkbox" checked> 执行结果</label><label class="flex items-center gap-1"><input type="checkbox" checked> 执行人</label></div></div>
+    </div>
+    <div class="flex items-center justify-end gap-3 px-6 py-4 border-t border-[rgba(var(--o-grey-14),0.1)]">
+      <button class="btn btn-outline btn-sm" onclick="closeExportCaseModal()">取消</button>
+      <button class="btn btn-primary btn-sm" onclick="alert('用例数据导出中...');closeExportCaseModal()">确认导出</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================ -->
+<!--  模态框: 编辑补丁 (18 字段)                                         -->
+<!-- ================================================================ -->
+<div id="editPatchModal" class="hidden fixed inset-0 z-50 flex items-center justify-center modal-mask" onclick="if(event.target===this)closeEditPatchModal()">
+  <div class="bg-white rounded shadow-xl w-[720px] max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-[rgba(var(--o-grey-14),0.1)]">
+      <h3 class="text-base font-semibold">编辑补丁信息</h3>
+      <button class="text-[rgba(var(--o-grey-14),0.55)] hover:text-[rgba(var(--o-grey-14),0.85)] text-xl leading-none" onclick="closeEditPatchModal()">&times;</button>
+    </div>
+    <div class="p-6 space-y-4">
+      <div class="grid grid-cols-3 gap-4">
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">概述(SR粒度)</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" value="DAA算子内核态驱动支持"></div>
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">功能介绍(AR粒度)</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" value="内核态ZIP驱动支持hash-agg算法类型对UACCE呈现"></div>
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">主键</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm bg-[rgb(var(--o-grey-2))]" value="321138" readonly></div>
+      </div>
+      <div class="grid grid-cols-3 gap-4">
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">补丁类型</label><select class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm"><option selected>Bug_4</option><option>Bug_5</option><option>Bug_7</option></select></div>
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">产品版本</label><select class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm"><option selected>950</option><option>950Pro</option></select></div>
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">用户态or内核态</label><select class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm"><option selected>内核态</option><option>用户态</option></select></div>
+      </div>
+      <div class="grid grid-cols-3 gap-4">
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">补丁模块</label><select class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm"><option selected>ACC</option><option>PCIE</option><option>内存</option></select></div>
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">关联社区issue</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" value="#issue-13916"></div>
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">PR的前、后置补丁</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" value="6.6.0-94.0.0"></div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">Commit OE</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" value="crypto: hisilicon - enable error reporting again"></div>
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">OE PR</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" value="https://gitcode.com/openeuler/kernel/pull/16483"></div>
+      </div>
+      <div class="grid grid-cols-3 gap-4">
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">OE Merge tag</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" value="v6.18-rc1"></div>
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">Commit upstream</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" value="80736a97cf94eeb02da6de6cfbc5a74514c85a16"></div>
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">upstream Merge tag</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" value="v6.18-rc1"></div>
+      </div>
+      <div class="grid grid-cols-3 gap-4">
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">是否合入</label><select class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm"><option selected>已合入</option><option>未合入</option></select></div>
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">客户影响</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" placeholder="—"></div>
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">华为仓库合入状态</label><select class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm"><option selected>全合入</option><option>部分合入</option><option>未合入</option></select></div>
+      </div>
+      <div class="grid grid-cols-3 gap-4">
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">客户侧合入状态</label><select class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm"><option selected>已合入</option><option>待录入</option><option>冲突</option></select></div>
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">合入版本</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" value="6.6.0-94"></div>
+        <div><label class="block text-xs text-[rgba(var(--o-grey-14),0.55)] mb-1">OS发布版本</label><input class="w-full border border-[rgba(var(--o-grey-14),0.1)] rounded px-3 py-1.5 text-sm" value="openEuler-24.03-LTS"></div>
+      </div>
+    </div>
+    <div class="flex items-center justify-end gap-3 px-6 py-4 border-t border-[rgba(var(--o-grey-14),0.1)]">
+      <button class="btn btn-outline btn-sm" onclick="closeEditPatchModal()">取消</button>
+      <button class="btn btn-primary btn-sm" onclick="alert('补丁信息已更新');closeEditPatchModal()">保存修改</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
